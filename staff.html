@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <title>Area staff — Linea Verde</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c261e;
+      --muted: #778075;
+      --paper: #f3f1e9;
+      --white: #fffefa;
+      --olive: #344a37;
+      --olive-dark: #17251d;
+      --lime: #d3e16f;
+      --line: #dedfd4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    button, input, textarea, select { font: inherit; }
+    .wrap { width: min(940px, calc(100% - 40px)); margin: 0 auto; }
+    header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { color: var(--olive-dark); font: 700 21px var(--serif); text-decoration: none; }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font: 600 9px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+    .back { color: var(--olive); font-size: 12px; font-weight: 700; text-decoration: none; }
+    main { padding: 48px 0 80px; }
+    .kicker { margin: 0 0 10px; color: #778343; font-size: 10px; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { margin: 0 0 12px; font: 400 clamp(34px, 5vw, 48px)/1.08 var(--serif); }
+    .intro, .setup-note { color: #626b60; font-size: 13px; line-height: 1.7; }
+    .panel { margin-top: 24px; padding: 24px; border: 1px solid var(--line); background: var(--white); }
+    .login-panel { max-width: 500px; }
+    .form-grid { display: grid; gap: 15px; }
+    label { display: grid; gap: 7px; color: #545d52; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    input, textarea, select { width: 100%; padding: 11px 12px; border: 1px solid #d5d9cd; background: #fff; color: var(--ink); font-size: 13px; letter-spacing: normal; text-transform: none; }
+    textarea { min-height: 82px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: 2px solid #9aa85b; outline-offset: 1px; }
+    .button { min-height: 42px; padding: 0 16px; border: 0; background: var(--olive); color: white; font-size: 12px; font-weight: 700; letter-spacing: .05em; cursor: pointer; }
+    .button:hover { background: #26392b; }
+    .button.light { background: var(--lime); color: var(--olive-dark); }
+    .button.outline { border: 1px solid #9fa696; background: transparent; color: var(--ink); }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .staff-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .tab-button { min-height: 39px; padding: 0 13px; border: 1px solid #9fa696; background: transparent; color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .tab-button[aria-selected="true"] { border-color: var(--olive); background: var(--olive); color: white; }
+    .staff-section h3 { margin: 0 0 8px; font: 400 24px var(--serif); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 26px; }
+    .stat-card, .data-card { padding: 16px; border: 1px solid var(--line); background: #fff; }
+    .stat-card span { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .stat-card strong { display: block; margin-top: 8px; color: var(--olive); font: 700 28px var(--serif); }
+    .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
+    .data-card h3 { font: 700 12px var(--sans); }
+    .record-list, .data-list { display: grid; gap: 12px; }
+    .record-card { display: grid; gap: 10px; padding: 17px; border: 1px solid var(--line); background: #fff; }
+    .record-card h3 { margin: 0; font: 700 13px var(--sans); }
+    .record-card p { margin: 0; color: #626b60; font-size: 12px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .record-meta { color: var(--muted); font-size: 10px; }
+    .list-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); color: #626b60; font-size: 11px; }
+    .empty-state { padding: 20px; border: 1px dashed #c9cdbf; color: var(--muted); font-size: 12px; text-align: center; }
+    .question-list { display: grid; gap: 14px; }
+    .question-card { display: grid; gap: 13px; padding: 17px; border: 1px solid var(--line); background: #fff; }
+    .question-card h2 { margin: 0; color: #778343; font: 700 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+    .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .danger { border: 0; background: transparent; color: #8d3c32; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .status { min-height: 20px; margin: 14px 0 0; color: #596536; font-size: 12px; line-height: 1.6; }
+    .status.error { color: #8d3c32; }
+    .setup-note { margin: 18px 0 0; font-size: 11px; }
+    footer { padding: 24px 0; background: #111b15; color: #c5cbbf; font-size: 10px; }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .nav { min-height: 68px; }
+      .panel { padding: 18px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .toolbar { align-items: start; flex-direction: column; }
+      .tab-button { flex: 1 1 140px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Linea Verde<small>Notizie · Storie · Cultura</small></a>
+      <a class="back" href="index.html#quiz">← Torna al quiz</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="kicker">Gestione riservata</p>
+    <h1>Area staff</h1>
+    <p class="intro">Gestisci l’archivio delle domande, le pubblicazioni e le segnalazioni del sito.</p>
+    <section class="panel login-panel" id="login-panel" aria-labelledby="login-title">
+      <h2 id="login-title">Accesso staff</h2>
+      <form class="form-grid" id="login-form">
+        <label for="username">Nome utente
+          <input id="username" name="username" autocomplete="username" required>
+        </label>
+        <label for="password">Password
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button" type="submit">Accedi</button>
+      </form>
+      <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      <p class="setup-note">Le credenziali sono gestite dal server e non vanno inserite nel codice del sito. In produzione, usa HTTPS e imposta STAFF_COOKIE_SECURE=1.</p>
+    </section>
+    <section class="panel" id="staff-panel" hidden aria-labelledby="staff-area-title">
+      <div class="toolbar">
+        <div><h2 id="staff-area-title">Gestione sito</h2><p class="intro" id="current-staff"></p></div>
+        <button class="button outline" type="button" id="logout">Esci</button>
+      </div>
+      <nav class="staff-tabs" role="tablist" aria-label="Sezioni area staff">
+        <button class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="archive-panel" data-tab="archive-panel">Archivio domande</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="publish-panel" data-tab="publish-panel">Pubblicazioni</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="reports-panel" data-tab="reports-panel">Segnalazioni</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="access-panel" data-tab="access-panel">Accessi e visite</button>
+      </nav>
+      <section class="staff-section" id="archive-panel" role="tabpanel" aria-labelledby="questions-title">
+        <div class="toolbar">
+          <div><h2 id="questions-title">Archivio domande</h2><p class="intro" id="question-total"></p></div>
+          <div class="toolbar-actions">
+            <button class="button outline" type="button" id="add-question">＋ Aggiungi domanda</button>
+            <button class="button light" type="button" id="save-questions">Salva archivio</button>
+          </div>
+        </div>
+        <div class="question-list" id="question-list"></div>
+        <p class="status" id="staff-status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="staff-section" id="publish-panel" role="tabpanel" aria-labelledby="publish-title" hidden>
+        <h2 id="publish-title">Pubblica un contenuto</h2>
+        <p class="intro">I contenuti pubblicati qui saranno visibili nella home del sito.</p>
+        <form class="form-grid" id="publish-form">
+          <label for="post-title">Titolo
+            <input id="post-title" name="title" maxlength="90" required>
+          </label>
+          <label for="post-category">Sezione
+            <select id="post-category" name="category" required>
+              <option value="Notizia">Notizia</option>
+              <option value="Storia">Storia</option>
+              <option value="Iniziativa">Iniziativa</option>
+              <option value="Fotogallery">Fotogallery</option>
+            </select>
+          </label>
+          <label for="post-body">Testo
+            <textarea id="post-body" name="body" maxlength="700" required></textarea>
+          </label>
+          <label for="post-image">Foto facoltativa (JPEG, PNG, GIF o WebP; massimo 2 MB)
+            <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+          </label>
+          <button class="button" id="publish-submit" type="submit">Pubblica sul sito</button>
+        </form>
+        <p class="status" id="publish-status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="staff-section" id="reports-panel" role="tabpanel" aria-labelledby="reports-title" hidden>
+        <div class="toolbar">
+          <div><h2 id="reports-title">Segnalazioni</h2><p class="intro">Problemi inviati dalle persone dal sito.</p></div>
+        </div>
+        <div class="record-list" id="report-list"></div>
+        <p class="status" id="reports-status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="staff-section" id="access-panel" role="tabpanel" aria-labelledby="access-title" hidden>
+        <h2 id="access-title">Accessi e visite</h2>
+        <p class="intro">Le visite contano le pagine caricate, non le persone uniche. Le statistiche non usano cookie di tracciamento e non salvano gli IP.</p>
+        <div id="overview-content"></div>
+        <p class="status" id="overview-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+  <footer><div class="wrap">Linea Verde · Area staff</div></footer>
+  <script>
+    const loginPanel = document.getElementById("login-panel");
+    const staffPanel = document.getElementById("staff-panel");
+    const loginStatus = document.getElementById("login-status");
+    const staffStatus = document.getElementById("staff-status");
+    const questionList = document.getElementById("question-list");
+    const reportList = document.getElementById("report-list");
+    const reportsStatus = document.getElementById("reports-status");
+    const overviewContent = document.getElementById("overview-content");
+    const overviewStatus = document.getElementById("overview-status");
+    const publishStatus = document.getElementById("publish-status");
+    let questions = [];
+
+    function setStatus(element, message, isError = false) {
+      element.textContent = message;
+      element.classList.toggle("error", isError);
+    }
+
+    async function readResponse(response) {
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Richiesta non riuscita.");
+      return payload;
+    }
+
+    function readImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.addEventListener("load", () => resolve(reader.result));
+        reader.addEventListener("error", () => reject(new Error("Non è stato possibile leggere la foto.")));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addField(parent, title, value, fieldName, multiline = false) {
+      const label = document.createElement("label");
+      label.textContent = title;
+      const field = document.createElement(multiline ? "textarea" : "input");
+      field.value = value;
+      field.dataset.field = fieldName;
+      label.appendChild(field);
+      parent.appendChild(label);
+      return field;
+    }
+
+    function renderQuestions() {
+      questionList.replaceChildren();
+      questions.forEach((question, index) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        const heading = document.createElement("h2");
+        heading.textContent = `Domanda ${index + 1}`;
+        card.appendChild(heading);
+        addField(card, "Testo della domanda", question.text, "text");
+
+        const options = document.createElement("div");
+        options.className = "options-grid";
+        question.options.forEach((option, optionIndex) => {
+          addField(options, `Risposta ${optionIndex + 1}`, option, "option");
+        });
+        card.appendChild(options);
+
+        const correct = document.createElement("label");
+        correct.textContent = "Risposta corretta";
+        const select = document.createElement("select");
+        select.dataset.field = "answer";
+        question.options.forEach((option, optionIndex) => {
+          const choice = document.createElement("option");
+          choice.value = String(optionIndex);
+          choice.textContent = `Risposta ${optionIndex + 1}`;
+          select.appendChild(choice);
+        });
+        select.value = String(question.answer);
+        correct.appendChild(select);
+        card.appendChild(correct);
+
+        addField(card, "Spiegazione mostrata dopo la risposta", question.note, "note", true);
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+        const number = document.createElement("span");
+        number.className = "intro";
+        number.textContent = `Domanda ${index + 1}`;
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.type = "button";
+        remove.textContent = "Elimina";
+        remove.disabled = questions.length <= 21;
+        remove.addEventListener("click", () => {
+          if (questions.length <= 21) return;
+          questions.splice(index, 1);
+          renderQuestions();
+        });
+        actions.append(number, remove);
+        card.appendChild(actions);
+        questionList.appendChild(card);
+      });
+      document.getElementById("question-total").textContent =
+        `${questions.length} domande nell’archivio · minimo 21 per variare ogni giorno`;
+    }
+
+    async function openStaffPanel(username) {
+      const payload = await readResponse(await fetch("/api/staff/questions", { cache: "no-store" }));
+      questions = payload.questions;
+      renderQuestions();
+      document.getElementById("current-staff").textContent =
+        username ? `Accesso effettuato come ${username}.` : "Sessione staff attiva.";
+      loginPanel.hidden = true;
+      staffPanel.hidden = false;
+      setStatus(staffStatus, "");
+      selectStaffTab("archive-panel");
+    }
+
+    function formatTimestamp(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? value
+        : new Intl.DateTimeFormat("it-IT", { dateStyle: "medium", timeStyle: "short" }).format(date);
+    }
+
+    function createStatCard(label, value) {
+      const card = document.createElement("article");
+      card.className = "stat-card";
+      const title = document.createElement("span");
+      title.textContent = label;
+      const number = document.createElement("strong");
+      number.textContent = new Intl.NumberFormat("it-IT").format(value);
+      card.append(title, number);
+      return card;
+    }
+
+    function createListCard(titleText, rows, emptyMessage) {
+      const card = document.createElement("article");
+      card.className = "data-card";
+      const heading = document.createElement("h3");
+      heading.textContent = titleText;
+      card.appendChild(heading);
+      if (!rows.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = emptyMessage;
+        card.appendChild(empty);
+        return card;
+      }
+      const list = document.createElement("div");
+      list.className = "data-list";
+      rows.forEach(([label, value]) => {
+        const row = document.createElement("div");
+        row.className = "list-row";
+        const name = document.createElement("span");
+        name.textContent = label;
+        const detail = document.createElement("strong");
+        detail.textContent = value;
+        row.append(name, detail);
+        list.appendChild(row);
+      });
+      card.appendChild(list);
+      return card;
+    }
+
+    function renderReports(reports) {
+      reportList.replaceChildren();
+      if (!reports.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "Non ci sono segnalazioni.";
+        reportList.appendChild(empty);
+        return;
+      }
+      reports.forEach((report) => {
+        const card = document.createElement("article");
+        card.className = "record-card";
+        const heading = document.createElement("h3");
+        heading.textContent = `Segnalazione #${report.id}`;
+        const meta = document.createElement("span");
+        meta.className = "record-meta";
+        meta.textContent = `${formatTimestamp(report.createdAt)} · Pagina: ${report.page}`;
+        const description = document.createElement("p");
+        description.textContent = report.description;
+        card.append(heading, meta, description);
+        if (report.status === "new") {
+          const resolve = document.createElement("button");
+          resolve.className = "button outline";
+          resolve.type = "button";
+          resolve.textContent = "Segna come risolta";
+          resolve.addEventListener("click", () => resolveReport(report.id));
+          card.appendChild(resolve);
+        } else {
+          const state = document.createElement("span");
+          state.className = "record-meta";
+          state.textContent = "Risolta";
+          card.appendChild(state);
+        }
+        reportList.appendChild(card);
+      });
+    }
+
+    async function loadReports() {
+      setStatus(reportsStatus, "Caricamento segnalazioni...");
+      try {
+        const payload = await readResponse(await fetch("/api/staff/reports", { cache: "no-store" }));
+        renderReports(payload.reports);
+        setStatus(reportsStatus, "");
+      } catch (error) {
+        console.error("Impossibile caricare le segnalazioni.", error);
+        setStatus(reportsStatus, error instanceof Error ? error.message : "Segnalazioni non disponibili.", true);
+      }
+    }
+
+    async function resolveReport(reportId) {
+      setStatus(reportsStatus, "Aggiornamento segnalazione...");
+      try {
+        await readResponse(await fetch(`/api/staff/reports/${reportId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: "resolved" })
+        }));
+        await loadReports();
+      } catch (error) {
+        console.error("Impossibile aggiornare la segnalazione.", error);
+        setStatus(reportsStatus, error instanceof Error ? error.message : "Aggiornamento non riuscito.", true);
+      }
+    }
+
+    function renderOverview(data) {
+      overviewContent.replaceChildren();
+      const stats = document.createElement("div");
+      stats.className = "stats-grid";
+      stats.append(
+        createStatCard("Visite totali", data.visits.total),
+        createStatCard("Visite oggi", data.visits.today),
+        createStatCard("Segnalazioni aperte", data.reports.new),
+        createStatCard("Account staff", data.accounts.length)
+      );
+      overviewContent.appendChild(stats);
+
+      const cards = document.createElement("div");
+      cards.className = "data-grid";
+      cards.append(
+        createListCard(
+          "Account autorizzati",
+          data.accounts.map((username) => [username, "Staff"]),
+          "Nessun account configurato."
+        ),
+        createListCard(
+          "Sessioni attive",
+          data.activeSessions.map((session) => [session.username, `Scade ${formatTimestamp(session.expiresAt)}`]),
+          "Nessuno staff collegato al momento."
+        ),
+        createListCard(
+          "Ultimi accessi staff",
+          data.recentLogins.map((login) => [login.username, formatTimestamp(login.loggedAt)]),
+          "Non sono ancora registrati accessi."
+        ),
+        createListCard(
+          "Visite giornaliere · ultimi 14 giorni",
+          data.visits.daily.map((day) => [formatTimestamp(`${day.date}T12:00:00`), String(day.views)]),
+          "Non ci sono visite registrate."
+        ),
+        createListCard(
+          "Pagine più visitate",
+          data.visits.pages.map((page) => [page.page, String(page.views)]),
+          "Non ci sono visite registrate."
+        )
+      );
+      overviewContent.appendChild(cards);
+    }
+
+    async function loadOverview() {
+      setStatus(overviewStatus, "Caricamento statistiche...");
+      try {
+        const payload = await readResponse(await fetch("/api/staff/overview", { cache: "no-store" }));
+        renderOverview(payload);
+        setStatus(overviewStatus, "");
+      } catch (error) {
+        console.error("Impossibile caricare accessi e statistiche.", error);
+        setStatus(overviewStatus, error instanceof Error ? error.message : "Statistiche non disponibili.", true);
+      }
+    }
+
+    function selectStaffTab(panelId) {
+      document.querySelectorAll(".staff-tabs [role='tab']").forEach((tab) => {
+        const selected = tab.dataset.tab === panelId;
+        tab.setAttribute("aria-selected", String(selected));
+      });
+      document.querySelectorAll(".staff-section[role='tabpanel']").forEach((panel) => {
+        panel.hidden = panel.id !== panelId;
+      });
+      if (panelId === "reports-panel") loadReports();
+      if (panelId === "access-panel") loadOverview();
+    }
+
+    document.querySelectorAll(".staff-tabs [role='tab']").forEach((tab) => {
+      tab.addEventListener("click", () => selectStaffTab(tab.dataset.tab));
+    });
+
+    document.getElementById("publish-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const file = form.elements.image.files[0];
+      const submit = document.getElementById("publish-submit");
+      if (file && !["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type)) {
+        setStatus(publishStatus, "La foto deve essere JPEG, PNG, GIF o WebP.", true);
+        return;
+      }
+      if (file && file.size > 2 * 1024 * 1024) {
+        setStatus(publishStatus, "La foto deve essere inferiore a 2 MB.", true);
+        return;
+      }
+      setStatus(publishStatus, "Pubblicazione in corso...");
+      submit.disabled = true;
+      try {
+        const image = file ? await readImageFile(file) : null;
+        await readResponse(await fetch("/api/staff/posts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: form.elements.title.value.trim(),
+            category: form.elements.category.value,
+            body: form.elements.body.value.trim(),
+            image
+          })
+        }));
+        form.reset();
+        setStatus(publishStatus, "Contenuto pubblicato correttamente sul sito.");
+      } catch (error) {
+        console.error("Pubblicazione staff non riuscita.", error);
+        setStatus(publishStatus, error instanceof Error ? error.message : "Pubblicazione non riuscita.", true);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      setStatus(loginStatus, "Verifica delle credenziali...");
+      try {
+        const payload = await readResponse(await fetch("/api/staff/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: form.elements.username.value,
+            password: form.elements.password.value
+          })
+        }));
+        form.reset();
+        await openStaffPanel(payload.username);
+      } catch (error) {
+        console.error("Accesso staff non riuscito.", error);
+        setStatus(loginStatus, error instanceof Error ? error.message : "Accesso non riuscito.", true);
+      }
+    });
+
+    document.getElementById("add-question").addEventListener("click", () => {
+      if (questions.length >= 500) {
+        setStatus(staffStatus, "L’archivio ha raggiunto il limite di 500 domande.", true);
+        return;
+      }
+      questions.push({ text: "", options: ["", "", ""], answer: 0, note: "" });
+      renderQuestions();
+      setStatus(staffStatus, "Completa la nuova domanda e salva l’archivio.");
+    });
+
+    document.getElementById("save-questions").addEventListener("click", async () => {
+      const updatedQuestions = [...questionList.querySelectorAll(".question-card")].map((card) => ({
+        text: card.querySelector('[data-field="text"]').value.trim(),
+        options: [...card.querySelectorAll('[data-field="option"]')].map((option) => option.value.trim()),
+        answer: Number(card.querySelector('[data-field="answer"]').value),
+        note: card.querySelector('[data-field="note"]').value.trim()
+      }));
+      setStatus(staffStatus, "Salvataggio dell’archivio...");
+      try {
+        const payload = await readResponse(await fetch("/api/staff/questions", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ questions: updatedQuestions })
+        }));
+        questions = updatedQuestions;
+        renderQuestions();
+        setStatus(staffStatus, `Archivio salvato: ${payload.saved} domande.`);
+      } catch (error) {
+        console.error("Salvataggio archivio quiz non riuscito.", error);
+        setStatus(staffStatus, error instanceof Error ? error.message : "Salvataggio non riuscito.", true);
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", async () => {
+      try {
+        await readResponse(await fetch("/api/staff/logout", { method: "POST" }));
+        staffPanel.hidden = true;
+        loginPanel.hidden = false;
+        setStatus(loginStatus, "Hai effettuato la disconnessione.");
+      } catch (error) {
+        console.error("Disconnessione staff non riuscita.", error);
+        setStatus(staffStatus, error instanceof Error ? error.message : "Disconnessione non riuscita.", true);
+      }
+    });
+
+    async function restoreSession() {
+      try {
+        const response = await fetch("/api/staff/session", { cache: "no-store" });
+        const payload = await readResponse(response);
+        if (!payload.authenticated) return;
+        await openStaffPanel(payload.username);
+      } catch (error) {
+        console.error("Impossibile verificare la sessione staff.", error);
+        setStatus(loginStatus, error instanceof Error ? error.message : "Impossibile verificare la sessione.", true);
+      }
+    }
+
+    restoreSession();
+  </script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23344a37' d='M50 0 94 18 88 73 50 100 12 73 6 18z'/%3E%3C/svg%3E">
+  <title>Linea Verde — Notizie, storie e quiz</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c261e;
+      --muted: #778075;
+      --paper: #f3f1e9;
+      --white: #fffefa;
+      --olive: #344a37;
+      --olive-dark: #17251d;
+      --lime: #d3e16f;
+      --line: #dedfd4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topline {
+      background: var(--olive-dark); color: #e6e9df; font-size: 11px;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    .topline .wrap { display: flex; justify-content: space-between; padding: 10px 0; }
+    .topline strong { color: var(--lime); font-weight: 600; }
+    header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; gap: 12px; align-items: center; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      background: var(--olive); color: var(--lime); font-size: 21px; clip-path: polygon(50% 0, 94% 18%, 88% 73%, 50% 100%, 12% 73%, 6% 18%);
+    }
+    .brand-name { font: 700 21px var(--serif); letter-spacing: .03em; }
+    .brand-name small { display: block; margin-top: 3px; color: var(--muted); font: 600 9px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 650; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: #66782f; }
+    .nav-links .staff-link { padding: 10px 13px; border: 1px solid var(--olive); color: var(--olive); font-size: 12px; }
+    .nav-links .staff-link:hover { background: #eef0de; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      min-height: 43px; padding: 0 17px; border: 0; border-radius: 2px;
+      background: var(--olive); color: white; font-size: 12px; font-weight: 700;
+      letter-spacing: .05em; cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .button:hover { background: #26392b; transform: translateY(-1px); }
+    .button.light { background: var(--lime); color: var(--olive-dark); }
+    .button.light:hover { background: #e0e995; }
+    .button.outline { background: transparent; border: 1px solid #9fa696; color: var(--ink); }
+    .button.outline:hover { background: white; }
+
+    .hero {
+      min-height: 455px; display: flex; align-items: end; position: relative; overflow: hidden;
+      color: white; background:
+        linear-gradient(90deg, rgba(14,24,17,.91) 0%, rgba(17,30,20,.77) 48%, rgba(17,30,20,.12) 100%),
+        linear-gradient(0deg, rgba(14,24,17,.62), transparent 75%),
+        url("./assets/cerimonia-forze-armate.jpg") center 48% / cover,
+        #384a3a;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+    }
+    .hero-inner { position: relative; z-index: 1; padding: 70px 0 65px; max-width: 720px; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: #d9e981; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+    .hero h1 { margin: 20px 0 15px; font: 400 clamp(42px, 6vw, 72px)/.98 var(--serif); letter-spacing: -.035em; }
+    .hero p { max-width: 520px; margin: 0; color: #e0e5dc; font-size: 15px; line-height: 1.75; }
+    .hero-credit { position: absolute; z-index: 1; right: 18px; bottom: 12px; color: #e0e5dc; font-size: 9px; }
+    .hero-credit a { text-decoration: underline; text-underline-offset: 2px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .hero .button.outline { color: white; border-color: #b4beb2; }
+
+    .ticker { background: var(--lime); color: var(--olive-dark); }
+    .ticker .wrap { display: flex; gap: 18px; align-items: center; min-height: 48px; font-size: 11px; }
+    .ticker strong { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .ticker span { color: #596536; }
+
+    section { scroll-margin-top: 24px; }
+    .section { padding: 76px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+    .kicker { margin: 0 0 10px; color: #778343; font-size: 10px; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    h2 { margin: 0; font: 400 clamp(33px, 4vw, 47px)/1.07 var(--serif); letter-spacing: -.025em; }
+    .section-note { max-width: 350px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .news-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .75fr); gap: 24px; }
+    .feature-card, .side-card, .photo-card { background: var(--white); border: 1px solid var(--line); }
+    .feature-image { min-height: 310px; position: relative; background: url("./assets/posto-comando.jpg") center / cover, #65715e; }
+    .feature-image::after, .photo-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(19,31,21,.58), transparent 55%); }
+    .feature-image .tag { position: absolute; z-index: 1; left: 20px; top: 20px; }
+    .tag { display: inline-block; padding: 7px 10px; background: var(--lime); color: var(--olive-dark); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .feature-copy { padding: 23px 26px 26px; }
+    .meta { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 10px; letter-spacing: .07em; text-transform: uppercase; }
+    .meta .dot { width: 3px; height: 3px; background: #a4aa9c; border-radius: 100%; }
+    .feature-copy h3 { margin: 13px 0 10px; font: 400 30px/1.15 var(--serif); }
+    .feature-copy p, .side-card p { margin: 0; color: #667066; font-size: 13px; line-height: 1.7; }
+    .credit { display: block; margin-top: 9px; color: #737b70; font-size: 9px; line-height: 1.5; }
+    .credit a { text-decoration: underline; text-underline-offset: 2px; }
+    .side-stack { display: grid; gap: 14px; }
+    .side-card { padding: 20px; }
+    .side-card .meta { font-size: 9px; }
+    .side-card h3 { margin: 10px 0 8px; font: 400 22px/1.2 var(--serif); }
+    .text-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 15px; color: #55672c; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .user-stories { display: grid; gap: 12px; margin-top: 20px; }
+    .user-story { padding: 16px 18px; border-left: 2px solid #aebd56; background: #f4f4ed; }
+    .user-story h4 { margin: 0 0 5px; font: 400 19px var(--serif); }
+    .user-story p { margin: 0; color: #687067; font-size: 12px; line-height: 1.6; }
+    .auto-news { margin-top: 28px; padding: 24px; border: 1px solid var(--line); background: var(--white); }
+    .auto-news-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    .auto-news-head h3 { margin: 0; font: 400 31px/1.1 var(--serif); }
+    .feed-badge { padding: 8px 10px; background: #eef0de; color: #566532; font-size: 9px; font-weight: 750; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+    .feed-badge:hover { background: #e4e8cc; }
+    .auto-news-status { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .auto-news-list { display: grid; margin-top: 16px; border-top: 1px solid var(--line); }
+    .auto-news-item { display: grid; grid-template-columns: 115px 1fr; gap: 15px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .auto-news-date { padding-top: 2px; color: var(--muted); font-size: 10px; }
+    .auto-news-item a { color: var(--ink); font: 400 17px/1.35 var(--serif); }
+    .auto-news-item a:hover { color: #687a39; text-decoration: underline; text-underline-offset: 3px; }
+    .auto-news-source-name { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .auto-news-sources { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+    .auto-news-sources strong { width: 100%; color: #626b60; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .source-link { padding: 8px 10px; border: 1px solid var(--line); color: #52642f; font-size: 10px; font-weight: 700; }
+    .source-link:hover { background: #f2f3e8; }
+    .auto-news-note { margin: 14px 0 0; color: #747d71; font-size: 10px; line-height: 1.6; }
+
+    .photos-section { background: #e9e9df; }
+    .photo-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+    .photo-card { overflow: hidden; }
+    .photo-image { height: 230px; position: relative; background-size: cover; background-position: center; }
+    .photo-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .photo-image .photo-label { position: absolute; z-index: 1; left: 16px; bottom: 14px; color: white; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .photo-caption { padding: 15px 17px 17px; }
+    .photo-caption h3 { margin: 0 0 6px; font: 400 20px var(--serif); }
+    .photo-caption p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .photo-sources { margin-top: 20px; color: var(--muted); font-size: 11px; }
+    .photo-sources summary { width: fit-content; cursor: pointer; font-weight: 700; }
+    .photo-sources p { margin: 10px 0; line-height: 1.6; }
+    .photo-sources ul { columns: 2; margin: 0; padding-left: 18px; }
+    .photo-sources li { margin-bottom: 5px; break-inside: avoid; }
+    .photo-sources a { color: #52642f; }
+    .upload-hint { margin-top: 17px; color: #71796d; font-size: 12px; }
+
+    .tank-section { background: #f3f1e9; }
+    .tank-updates { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; margin-bottom: 28px; }
+    .tank-update { padding: 22px; border: 1px solid var(--line); background: var(--white); }
+    .tank-update h3 { margin: 0 0 10px; font: 400 23px/1.2 var(--serif); }
+    .tank-update p { margin: 0; color: #667066; font-size: 12px; line-height: 1.7; }
+    .tank-update .text-link { margin-top: 13px; }
+    .tank-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .tank-video-card { overflow: hidden; border: 1px solid var(--line); background: var(--white); }
+    .tank-video-frame { position: relative; aspect-ratio: 16 / 9; background: #111; }
+    .tank-video-frame video { display: block; width: 100%; height: 100%; background: #111; object-fit: contain; }
+    .tank-video-copy { padding: 18px 20px 20px; }
+    .tank-video-copy h3 { margin: 0 0 7px; font: 400 21px/1.2 var(--serif); }
+    .tank-video-copy p { margin: 0; color: #667066; font-size: 11px; line-height: 1.65; }
+
+    .quiz-section { color: #f6f5eb; background: var(--olive-dark); }
+    .quiz-section .kicker { color: var(--lime); }
+    .quiz-section .section-note { color: #bdc5b9; }
+    .quiz-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
+    .quiz-aside { padding-top: 12px; }
+    .quiz-aside h2 { max-width: 370px; }
+    .quiz-aside p { max-width: 370px; color: #b8c0b5; font-size: 13px; line-height: 1.8; }
+    .quiz-box { padding: 28px; background: #24352a; border: 1px solid #405142; }
+    .quiz-progress { display: flex; justify-content: space-between; color: #b9c3b4; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .progress-track { height: 3px; margin: 13px 0 23px; background: #415042; }
+    .progress-fill { width: 33.3%; height: 100%; background: var(--lime); transition: width .25s; }
+    .quiz-box h3 { margin: 0 0 20px; font: 400 25px/1.25 var(--serif); }
+    .answers { display: grid; gap: 9px; }
+    .answer {
+      width: 100%; padding: 13px 14px; border: 1px solid #4b5c4d; background: transparent;
+      color: #eef0e8; text-align: left; font-size: 12px; cursor: pointer; transition: .18s;
+    }
+    .answer:hover:not(:disabled) { border-color: var(--lime); background: #2b4031; }
+    .answer.correct { border-color: #b9d65c; background: #344b2e; }
+    .answer.wrong { border-color: #d47e65; background: #4a302a; }
+    .answer:disabled { cursor: default; }
+    .quiz-feedback { min-height: 20px; margin: 13px 0 0; color: #d9e981; font-size: 12px; }
+    .quiz-controls { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 17px; }
+    .score { color: #c1c9bc; font-size: 11px; }
+    .quiz-controls .button { min-height: 38px; }
+    .quiz-disclaimer { margin-top: 18px; color: #aeb8aa; font-size: 10px; line-height: 1.6; }
+
+    .about-strip { padding: 36px 0; background: var(--lime); }
+    .about-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .about-inner h2 { font-size: 29px; }
+    .about-inner p { margin: 7px 0 0; color: #586044; font-size: 12px; }
+    footer { padding: 26px 0; background: #111b15; color: #c5cbbf; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 10px; }
+    .footer-brand { color: white; font: 18px var(--serif); }
+    .footer-inner p { margin: 5px 0 0; color: #9da69a; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .topline .wrap { font-size: 9px; }
+      .nav { min-height: 69px; }
+      .nav-links { gap: 14px; font-size: 11px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .nav .button { min-height: 37px; padding: 0 11px; font-size: 10px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-name { font-size: 18px; }
+      .hero { min-height: 440px; background-position: 58% center; }
+      .hero-inner { padding: 60px 0 48px; }
+      .hero p { font-size: 13px; }
+      .ticker .wrap { min-height: 43px; gap: 10px; font-size: 10px; }
+      .ticker .ticker-copy { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .section { padding: 56px 0; }
+      .section-head { display: block; }
+      .section-note { margin-top: 13px; }
+      .news-layout, .quiz-grid { grid-template-columns: 1fr; }
+      .tank-updates, .tank-videos { grid-template-columns: 1fr; }
+      .auto-news { padding: 19px; }
+      .auto-news-head { align-items: start; flex-direction: column; gap: 12px; }
+      .auto-news-item { grid-template-columns: 1fr; gap: 5px; }
+      .auto-news-item a { font-size: 16px; }
+      .feature-image { min-height: 250px; }
+      .side-stack { grid-template-columns: 1fr 1fr; }
+      .photo-grid { grid-template-columns: 1fr 1fr; }
+      .photo-card:first-child { grid-column: span 2; }
+      .photo-card:first-child .photo-image { height: 260px; }
+      .photo-image { height: 190px; }
+      .quiz-grid { gap: 22px; }
+      .quiz-aside h2 { max-width: 480px; }
+      .quiz-aside p { max-width: 500px; }
+      .about-inner { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .topline .wrap span:last-child { display: none; }
+      .nav-links a { display: none; }
+      .nav-links a:last-child, .nav-links a[href="#carri"], .nav-links a[href="situazione.html"] { display: inline; }
+      .hero h1 { font-size: 48px; }
+      .side-stack { grid-template-columns: 1fr; }
+      .photo-grid { grid-template-columns: 1fr; }
+      .photo-card:first-child { grid-column: auto; }
+      .photo-card:first-child .photo-image, .photo-image { height: 220px; }
+      .feature-copy { padding: 20px; }
+      .feature-copy h3 { font-size: 26px; }
+      .quiz-box { padding: 20px; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap"><span><strong>La voce della comunità</strong> · Informazione, memoria, cultura</span><span id="today"></span></div>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Linea Verde, pagina iniziale">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Linea Verde<small>Notizie · Storie · Cultura</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="#notizie">Notizie</a>
+        <a href="#fotogallery">Fotogallery</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#carri">Carri</a>
+        <a href="situazione.html">Mondo</a>
+        <a class="staff-link" href="staff.html">Area staff</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <span class="eyebrow">Storie di servizio e comunità</span>
+        <h1 id="hero-title">Conoscere.<br>Condividere.<br>Ricordare.</h1>
+        <p>Uno spazio aperto per raccontare la vita, le iniziative e le storie delle Forze Armate, con rispetto e attenzione alle persone.</p>
+        <div class="hero-actions">
+          <a class="button light" href="#notizie">Leggi le notizie <span aria-hidden="true">→</span></a>
+          <a class="button outline" href="#quiz">Mettiti alla prova</a>
+        </div>
+      </div>
+      <small class="hero-credit">Foto: <a href="https://www.flickr.com/photos/36281822@N08/4075075099" target="_blank" rel="noopener">Italian Armed Forces Day Commemoration</a> · <a href="https://www.flickr.com/photos/36281822@N08" target="_blank" rel="noopener">US Army Africa</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></small>
+    </section>
+
+    <div class="ticker">
+      <div class="wrap"><strong>In evidenza</strong><span aria-hidden="true">✳</span><span class="ticker-copy">Una comunità si racconta: scopri storie, fotografie e curiosità.</span></div>
+    </div>
+
+    <section class="section" id="notizie">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker">Dal notiziario</p><h2>Voci dal campo,<br>storie da vicino.</h2></div>
+          <p class="section-note">Approfondimenti, iniziative e racconti dalla comunità, selezionati e pubblicati dallo staff.</p>
+        </div>
+        <div class="news-layout">
+          <article class="feature-card">
+            <div class="feature-image" role="img" aria-label="Militari preparano un posto comando ad Aviano"><span class="tag">In primo piano</span></div>
+            <div class="feature-copy">
+              <div class="meta"><span>Addestramento</span><span class="dot"></span><span>Aviano, Italia</span></div>
+              <h3>Cooperazione e preparazione sul campo</h3>
+              <p>Un'esercitazione ad Aviano mostra il lavoro di squadra necessario per allestire un posto comando e coordinare le attività.</p>
+              <small class="credit">Foto: <a href="https://www.flickr.com/photos/36281822@N08/3722762695" target="_blank" rel="noopener">AVIANO, Italy Teaming Up To Build A Command Post</a> · <a href="https://www.flickr.com/photos/36281822@N08" target="_blank" rel="noopener">US Army Africa</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></small>
+              <a class="text-link" href="#fotogallery">Scopri le storie <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <div>
+            <div class="side-stack">
+              <article class="side-card">
+                <div class="meta"><span>Iniziative</span><span class="dot"></span><span>Comunità</span></div>
+                <h3>Uniti nella memoria</h3>
+                <p>Appuntamenti, ricorrenze e occasioni per custodire e condividere la nostra storia.</p>
+              </article>
+              <article class="side-card">
+                <div class="meta"><span>Da sapere</span><span class="dot"></span><span>Cultura</span></div>
+                <h3>Curiosità in uniforme</h3>
+                <p>Piccole storie e grandi tradizioni: esplora i simboli che raccontano il passato.</p>
+              </article>
+            </div>
+            <div class="user-stories" id="user-stories" aria-live="polite"></div>
+          </div>
+        </div>
+        <section class="auto-news" aria-labelledby="auto-news-title">
+          <div class="auto-news-head">
+            <div><p class="kicker">Notizie ufficiali</p><h3 id="auto-news-title">Ultimi aggiornamenti</h3></div>
+            <span class="feed-badge">Feed Aeronautica · ogni 15 min</span>
+          </div>
+          <p class="auto-news-status" id="auto-news-status" role="status" aria-live="polite">Caricamento delle notizie...</p>
+          <div class="auto-news-list" id="auto-news-list"></div>
+          <div class="auto-news-sources">
+            <strong>Fonte automatica attiva</strong>
+            <span class="source-link">Aeronautica Militare</span>
+          </div>
+          <p class="auto-news-note">Le notizie si aprono in pagine interne con approfondimenti originali e attribuzione alla fonte. L’aggiornamento automatico riguarda il feed dell’Aeronautica Militare; le nuove notizie possono richiedere la preparazione dell’approfondimento.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="section photos-section" id="fotogallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker">Immagini e momenti</p><h2>La fotogallery.</h2></div>
+          <p class="section-note">20 immagini di mezzi ed esercitazioni dell’Esercito Italiano. Didascalie con date e contesto; fonti e licenze in fondo alla galleria.</p>
+        </div>
+        <div class="photo-grid" id="photo-grid">
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Italian_Army_-_132nd_Tank_Regiment_Ariete_tank_at_night_during_exercise_ARES_2-25_in_April_2025.jpg/960px-Italian_Army_-_132nd_Tank_Regiment_Ariete_tank_at_night_during_exercise_ARES_2-25_in_April_2025.jpg" alt="Carro Ariete del 132° Reggimento carri durante l’esercitazione notturna ARES 2-25" loading="lazy" decoding="async"><span class="photo-label">ARES 2-25 · 2025</span></div>
+            <div class="photo-caption"><h3>Un Ariete nell’addestramento notturno</h3><p>Scatto dell’11 aprile 2025: un C1 Ariete del 132° Reggimento carri durante l’addestramento notturno di ARES 2-25. La didascalia ufficiale dell’Esercito identifica il reparto e la prova, non un’azione di combattimento reale.</p><small class="credit">Foto: Esercito Italiano · CC BY 2.5</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Italian_Army_-_132nd_Tank_Regiment_Ariete_tank_clearing_an_obstacle_during_exercise_ARES_2-25_in_April_2025.jpg/960px-Italian_Army_-_132nd_Tank_Regiment_Ariete_tank_clearing_an_obstacle_during_exercise_ARES_2-25_in_April_2025.jpg" alt="Carro Ariete supera un ostacolo durante l’esercitazione ARES 2-25" loading="lazy" decoding="async"><span class="photo-label">ARES 2-25 · 2025</span></div>
+            <div class="photo-caption"><h3>Superare gli ostacoli</h3><p>La foto dell’11 aprile 2025 mostra un Ariete del 132° Reggimento carri mentre supera un ostacolo durante ARES 2-25. È una prova di mobilità del mezzo sul terreno, nell’ambito dell’addestramento.</p><small class="credit">Foto: Esercito Italiano · CC BY 2.5</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Italian_Army_-_132nd_Tank_Regiment_Ariete_tank_during_exercise_ARES_2-25_in_April_2025.jpg/960px-Italian_Army_-_132nd_Tank_Regiment_Ariete_tank_during_exercise_ARES_2-25_in_April_2025.jpg" alt="Carro Ariete del 132° Reggimento carri in manovra durante ARES 2-25" loading="lazy" decoding="async"><span class="photo-label">ARES 2-25 · 2025</span></div>
+            <div class="photo-caption"><h3>Manovra sul campo</h3><p>Un altro C1 Ariete del 132° Reggimento carri è documentato in manovra durante ARES 2-25. La fonte dell’Esercito Italiano data lo scatto all’11 aprile 2025 e lo colloca nell’addestramento del reparto.</p><small class="credit">Foto: Esercito Italiano · CC BY 2.5</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Italian_Army_-_%22Savoia_Cavalleria%22_%283%C2%B0%29_Centauro_tank_destroyer_during_exercise_%22Scorpion_Legacy_2025%22_01.jpg/960px-Italian_Army_-_%22Savoia_Cavalleria%22_%283%C2%B0%29_Centauro_tank_destroyer_during_exercise_%22Scorpion_Legacy_2025%22_01.jpg" alt="Veicolo Centauro del 3° Reggimento Savoia Cavalleria durante Scorpion Legacy 2025" loading="lazy" decoding="async"><span class="photo-label">Scorpion Legacy · 2025</span></div>
+            <div class="photo-caption"><h3>Il Centauro in esercitazione</h3><p>La foto ufficiale ritrae un veicolo Centauro del 3° Reggimento Savoia Cavalleria durante Scorpion Legacy 2025. La fonte dell’Esercito Italiano data la ripresa al 3 giugno 2025.</p><small class="credit">Foto: Esercito Italiano · CC BY 2.5</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Italian_Army_-_%22Savoia_Cavalleria%22_%283%C2%B0%29_Centauro_tank_destroyer_during_exercise_%22Scorpion_Legacy_2025%22_02.jpg/960px-Italian_Army_-_%22Savoia_Cavalleria%22_%283%C2%B0%29_Centauro_tank_destroyer_during_exercise_%22Scorpion_Legacy_2025%22_02.jpg" alt="Un altro momento dell’esercitazione del Centauro a Scorpion Legacy 2025" loading="lazy" decoding="async"><span class="photo-label">Scorpion Legacy · 2025</span></div>
+            <div class="photo-caption"><h3>Addestramento con il Centauro</h3><p>Questa seconda immagine della serie mostra ancora il Centauro del 3° Reggimento Savoia Cavalleria durante Scorpion Legacy 2025. La didascalia dell’Esercito la data al 3 giugno 2025 e identifica l’attività come esercitazione.</p><small class="credit">Foto: Esercito Italiano · CC BY 2.5</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Italian_Army_-_%22Savoia_Cavalleria%22_%283%C2%B0%29_Centauro_tank_destroyer_during_exercise_%22Scorpion_Legacy_2025%22_03.jpg/960px-Italian_Army_-_%22Savoia_Cavalleria%22_%283%C2%B0%29_Centauro_tank_destroyer_during_exercise_%22Scorpion_Legacy_2025%22_03.jpg" alt="Veicolo Centauro del Savoia Cavalleria fotografato durante Scorpion Legacy 2025" loading="lazy" decoding="async"><span class="photo-label">Scorpion Legacy · 2025</span></div>
+            <div class="photo-caption"><h3>Mezzi e coordinamento</h3><p>Un’altra ripresa ufficiale del Centauro del 3° Savoia Cavalleria durante Scorpion Legacy 2025. È stata scattata il 3 giugno 2025; la didascalia identifica mezzo, reparto ed esercitazione.</p><small class="credit">Foto: Esercito Italiano · CC BY 2.5</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Italian_Ariete_tank_exercise_Dragoon_Ready%2C_2023.jpg/960px-Italian_Ariete_tank_exercise_Dragoon_Ready%2C_2023.jpg" alt="Carro Ariete italiano durante l’esercitazione Dragoon Ready in Germania nel 2023" loading="lazy" decoding="async"><span class="photo-label">Dragoon Ready · 2023</span></div>
+            <div class="photo-caption"><h3>Dragoon Ready</h3><p>Il 29 gennaio 2023, a Hohenfels in Germania, un reggimento carri italiano si sposta per verificare le perdite nello scenario addestrativo. L’Esercito USA descrive Dragoon Ready come un’esercitazione multinazionale svolta al Joint Multinational Readiness Center.</p><small class="credit">Foto: Spc. Ty Baggerly, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Italian_tankers_convoy_through_Hohenfels_Training_Area_%286610633%29.jpg/960px-Italian_tankers_convoy_through_Hohenfels_Training_Area_%286610633%29.jpg" alt="Convoglio di carristi italiani nell’area addestrativa di Hohenfels durante Dragoon Ready 21" loading="lazy" decoding="async"><span class="photo-label">Dragoon Ready 21</span></div>
+            <div class="photo-caption"><h3>In movimento a Hohenfels</h3><p>Il 19 aprile 2021, a Hohenfels, i carristi italiani si muovevano per individuare e affrontare le forze contrapposte in Dragoon Ready 21. Nell’ultima giornata l’unità italiana operò come forza avversaria simulata insieme a personale statunitense e lettone.</p><small class="credit">Foto: Staff Sgt. Christopher Stewart, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Italian_tanks_roll_into_final_battle_at_Dragoon_Ready_21_%286607681%29.jpg/960px-Italian_tanks_roll_into_final_battle_at_Dragoon_Ready_21_%286607681%29.jpg" alt="Carri italiani si dirigono verso la fase finale simulata di Dragoon Ready 21" loading="lazy" decoding="async"><span class="photo-label">Dragoon Ready 21</span></div>
+            <div class="photo-caption"><h3>Verso lo scenario finale</h3><p>Il 20 aprile 2021, i militari italiani impiegati come OPFOR (forza avversaria simulata) si dirigono verso la battaglia finale a Hohenfels. Dragoon Ready 21 addestrò il 2nd Cavalry Regiment statunitense e partner NATO, con l’obiettivo di migliorare prontezza e interoperabilità.</p><small class="credit">Foto: Sgt. Amanda Fry, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Italian_tanks_roll_into_final_battle_at_Dragoon_Ready_21_%286607685%29.jpg/960px-Italian_tanks_roll_into_final_battle_at_Dragoon_Ready_21_%286607685%29.jpg" alt="Carri armati italiani durante la battaglia simulata conclusiva dell’esercitazione" loading="lazy" decoding="async"><span class="photo-label">Dragoon Ready 21</span></div>
+            <div class="photo-caption"><h3>La battaglia simulata</h3><p>Questa seconda immagine della fase finale ritrae carri italiani nel ruolo di OPFOR, cioè la forza avversaria prevista dallo scenario. La didascalia ufficiale colloca la scena a Hohenfels il 20 aprile 2021, durante Dragoon Ready 21.</p><small class="credit">Foto: Sgt. Amanda Fry, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/On_the_move2_%286611026%29.jpg/960px-On_the_move2_%286611026%29.jpg" alt="Carristi italiani in movimento durante la battaglia conclusiva simulata di Dragoon Ready 21" loading="lazy" decoding="async"><span class="photo-label">Dragoon Ready 21</span></div>
+            <div class="photo-caption"><h3>Manovre sul terreno</h3><p>Il 19 aprile 2021, a Hohenfels, carristi italiani nel ruolo di forza avversaria si preparano a confrontarsi con la 2nd Cavalry Division nella battaglia conclusiva simulata. La didascalia U.S. Army identifica la scena come parte dell’esercitazione Dragoon Ready 21, diretta dal 7th Army Training Command.</p><small class="credit">Foto: Master Sgt. Ryan Matson, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/On_the_move_%286611020%29.jpg/960px-On_the_move_%286611020%29.jpg" alt="Carro italiano si sposta durante l’esercitazione Dragoon Ready 21" loading="lazy" decoding="async"><span class="photo-label">Dragoon Ready 21</span></div>
+            <div class="photo-caption"><h3>Carri in movimento</h3><p>Un carro italiano si muove durante la battaglia culminante di Dragoon Ready 21, a Hohenfels il 19 aprile 2021. I carristi italiani agirono come forza avversaria simulata nel confronto addestrativo con la 2nd Cavalry Division.</p><small class="credit">Foto: Master Sgt. Ryan Matson, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/C1_Ariete_%286529371%29.jpg/960px-C1_Ariete_%286529371%29.jpg" alt="Equipaggio italiano a bordo di un carro C1 Ariete a Hohenfels" loading="lazy" decoding="async"><span class="photo-label">Combined Resolve XV · 2021</span></div>
+            <div class="photo-caption"><h3>L’equipaggio dell’Ariete</h3><p>Il 21 febbraio 2021, a Hohenfels, militari della Bravo Company dell’11° Battaglione Bersaglieri sono a bordo di un C1 Ariete. La foto appartiene a Combined Resolve XV, esercitazione multinazionale pensata per accrescere la prontezza del 1st Armored Brigade Combat Team della 1st Cavalry Division e l’interoperabilità con gli alleati.</p><small class="credit">Foto: Spc. Uriel Ramirez, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/C1_Ariete_%286529373%29.jpg/960px-C1_Ariete_%286529373%29.jpg" alt="Soldati italiani sul carro C1 Ariete durante un addestramento multinazionale" loading="lazy" decoding="async"><span class="photo-label">Combined Resolve XV · 2021</span></div>
+            <div class="photo-caption"><h3>Addestramento multinazionale</h3><p>Questa immagine documenta la stessa unità: Bravo Company, 11° Battaglione Bersaglieri, a bordo del C1 Ariete il 21 febbraio 2021. A Hohenfels partecipava a Combined Resolve XV, esercitazione diretta dall’Esercito USA per allenare una brigata statunitense e rafforzare l’interoperabilità con gli alleati.</p><small class="credit">Foto: Spc. Uriel Ramirez, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/C1_Ariete_%286529402%29.jpg/960px-C1_Ariete_%286529402%29.jpg" alt="Carro C1 Ariete italiano impegnato in un’esercitazione a Hohenfels" loading="lazy" decoding="async"><span class="photo-label">Combined Resolve XV · 2021</span></div>
+            <div class="photo-caption"><h3>Il C1 Ariete sul campo</h3><p>La ripresa, scattata il 21 febbraio 2021 al Joint Multinational Readiness Center di Hohenfels, mostra militari della Bravo Company dell’11° Battaglione Bersaglieri a bordo di un C1 Ariete. L’attività rientrava in Combined Resolve XV, esercitazione multinazionale dedicata a prontezza e interoperabilità.</p><small class="credit">Foto: Spc. Uriel Ramirez, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759583%29.jpg/960px-Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759583%29.jpg" alt="Artiglieri italiani fanno fuoco con un obice FH70 durante Dynamic Front 25" loading="lazy" decoding="async"><span class="photo-label">Dynamic Front 25 · 2024</span></div>
+            <div class="photo-caption"><h3>Artiglieria in addestramento</h3><p>Il 18 novembre 2024, a Grafenwöhr in Baviera, artiglieri del Reggimento “a Cavallo” hanno svolto tiro reale con un obice FH70 da 155 mm durante Dynamic Front 25. L’esercitazione multinazionale mirava a sviluppare la prontezza NATO e le capacità di tiro a lunga gittata.</p><small class="credit">Foto: Capt. Thomas McCarty, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759584%29.jpg/960px-Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759584%29.jpg" alt="Artigliere italiano coordina la propria attività durante Dynamic Front 25" loading="lazy" decoding="async"><span class="photo-label">Dynamic Front 25 · 2024</span></div>
+            <div class="photo-caption"><h3>Coordinamento durante l’esercitazione</h3><p>La sequenza ufficiale mostra personale del Reggimento “a Cavallo” al lavoro con l’obice FH70 durante le attività a fuoco di Dynamic Front 25. Gli scatti sono del 18 novembre 2024, nell’area addestrativa di Grafenwöhr, in Germania.</p><small class="credit">Foto: Capt. Thomas McCarty, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759585%29.jpg/960px-Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759585%29.jpg" alt="Soldati italiani preparano l’obice FH70 durante un’esercitazione a fuoco" loading="lazy" decoding="async"><span class="photo-label">Dynamic Front 25 · 2024</span></div>
+            <div class="photo-caption"><h3>Preparazione dell’obice</h3><p>Prima dell’attività a fuoco, gli artiglieri preparano l’obice FH70 trainato da 155 mm nell’area di Grafenwöhr. La fotografia dell’Esercito USA è stata scattata il 18 novembre 2024 durante Dynamic Front 25.</p><small class="credit">Foto: Capt. Thomas McCarty, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759586%29.jpg/960px-Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759586%29.jpg" alt="Artiglieri italiani durante la preparazione a Dynamic Front 25" loading="lazy" decoding="async"><span class="photo-label">Dynamic Front 25 · 2024</span></div>
+            <div class="photo-caption"><h3>Una prova condivisa</h3><p>Dynamic Front 25 ha coinvolto più di 1.800 militari statunitensi e oltre 3.700 partecipanti multinazionali di 28 Paesi alleati e partner. Qui gli artiglieri italiani del Reggimento “a Cavallo” si addestrano con l’obice FH70 a Grafenwöhr.</p><small class="credit">Foto: Capt. Thomas McCarty, U.S. Army · pubblico dominio</small></div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759587%29.jpg/960px-Italian_Army_155mm_FH70_towed_howitzers_conduct_live_fires_during_Exercise_Dynamic_Front_25_%288759587%29.jpg" alt="Obice FH70 e personale dell’Esercito Italiano nell’esercitazione Dynamic Front 25" loading="lazy" decoding="async"><span class="photo-label">Dynamic Front · 2024</span></div>
+            <div class="photo-caption"><h3>Dynamic Front 25</h3><p>La didascalia U.S. Army identifica l’obice FH70 da 155 mm e il Reggimento “a Cavallo” durante il tiro reale del 18 novembre 2024. Dynamic Front 25 ha riunito 28 nazioni alleate e partner per addestrare il coordinamento multinazionale e le capacità di tiro a lunga gittata.</p><small class="credit">Foto: Capt. Thomas McCarty, U.S. Army · pubblico dominio</small></div>
+          </article>
+        </div>
+        <details class="photo-sources">
+          <summary>Fonti e licenze delle fotografie</summary>
+          <p>Le prime sei immagini sono dell’Esercito Italiano e sono rilasciate con licenza <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener noreferrer">CC BY 2.5</a>. Le altre sono fotografie U.S. Army indicate come pubblico dominio. Le schede collegate riportano fonte e dettagli di ciascuna immagine.</p>
+          <ul>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/163439706" target="_blank" rel="noopener noreferrer">ARES 2-25 — addestramento notturno</a> · Esercito Italiano</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/163439704" target="_blank" rel="noopener noreferrer">ARES 2-25 — superamento ostacolo</a> · Esercito Italiano</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/163439699" target="_blank" rel="noopener noreferrer">ARES 2-25 — manovra dell’Ariete</a> · Esercito Italiano</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/166696024" target="_blank" rel="noopener noreferrer">Scorpion Legacy — Centauro 01</a> · Esercito Italiano</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/166696022" target="_blank" rel="noopener noreferrer">Scorpion Legacy — Centauro 02</a> · Esercito Italiano</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/166696027" target="_blank" rel="noopener noreferrer">Scorpion Legacy — Centauro 03</a> · Esercito Italiano</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/129684977" target="_blank" rel="noopener noreferrer">Dragoon Ready — Ariete a Hohenfels</a> · Spc. Ty Baggerly, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/154893568" target="_blank" rel="noopener noreferrer">Dragoon Ready 21 — convoglio italiano</a> · Staff Sgt. Christopher Stewart, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/154893654" target="_blank" rel="noopener noreferrer">Dragoon Ready 21 — battaglia finale 01</a> · Sgt. Amanda Fry, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/154893668" target="_blank" rel="noopener noreferrer">Dragoon Ready 21 — battaglia finale 02</a> · Sgt. Amanda Fry, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/154893512" target="_blank" rel="noopener noreferrer">Dragoon Ready 21 — manovre</a> · Master Sgt. Ryan Matson, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/154893505" target="_blank" rel="noopener noreferrer">Dragoon Ready 21 — carri in movimento</a> · Master Sgt. Ryan Matson, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/154899170" target="_blank" rel="noopener noreferrer">Combined Resolve XV — equipaggio Ariete 01</a> · Spc. Uriel Ramirez, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/154899175" target="_blank" rel="noopener noreferrer">Combined Resolve XV — equipaggio Ariete 02</a> · Spc. Uriel Ramirez, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/157430934" target="_blank" rel="noopener noreferrer">Combined Resolve XV — C1 Ariete</a> · Spc. Uriel Ramirez, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/155847267" target="_blank" rel="noopener noreferrer">Dynamic Front 25 — tiro FH70 01</a> · Capt. Thomas McCarty, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/155847276" target="_blank" rel="noopener noreferrer">Dynamic Front 25 — tiro FH70 02</a> · Capt. Thomas McCarty, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/155847286" target="_blank" rel="noopener noreferrer">Dynamic Front 25 — tiro FH70 03</a> · Capt. Thomas McCarty, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/155847290" target="_blank" rel="noopener noreferrer">Dynamic Front 25 — tiro FH70 04</a> · Capt. Thomas McCarty, U.S. Army</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/155847295" target="_blank" rel="noopener noreferrer">Dynamic Front 25 — tiro FH70 05</a> · Capt. Thomas McCarty, U.S. Army</li>
+          </ul>
+        </details>
+        <p class="upload-hint" id="posts-status" role="status" aria-live="polite">Caricamento dei contenuti pubblicati dallo staff...</p>
+      </div>
+    </section>
+
+    <section class="section tank-section" id="carri">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker">Mezzi corazzati</p><h2>Carri: programmi e produzione.</h2></div>
+          <p class="section-note">Filmati di repertorio ospitati qui, senza pubblicità e con licenza libera. Mostrano esercitazioni e addestramento, non la produzione in fabbrica.</p>
+        </div>
+        <div class="tank-updates">
+          <article class="tank-update">
+            <p class="meta"><time datetime="2026-10-22">22 ottobre 2026</time><span class="dot" aria-hidden="true"></span> Aggiornamento riportato da EDR</p>
+            <h3>Nuovi programmi per l’Esercito</h3>
+            <p>EDR Magazine riferisce che a fine settembre sono stati firmati contratti per i programmi del nuovo carro I-MBT (o NMBT) e del veicolo da combattimento A2CS. L’articolo precisa che i dettagli e le tempistiche non sono stati comunicati integralmente da fonti ufficiali: le informazioni vanno quindi lette come un aggiornamento di settore, non come un calendario definitivo.</p>
+            <a class="text-link" href="https://www.edrmagazine.eu/italy-signs-contracts-for-new-mbt-and-ifv" target="_blank" rel="noopener noreferrer">Leggi la fonte EDR <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tank-update">
+            <p class="meta"><time datetime="2026-10-22">22 ottobre 2026</time><span class="dot" aria-hidden="true"></span> Stima riportata da EDR</p>
+            <h3>Quando arriveranno i primi I-MBT?</h3>
+            <p>Le prime consegne del nuovo carro italiano erano inizialmente previste dal 2027. Secondo EDR Magazine, potrebbero slittare di uno o due anni: la finestra indicativa diventerebbe quindi il 2028–2029. L’ultimo contratto riportato dalla testata comprende 9 prototipi, 26 carri da combattimento e 22 mezzi speciali; il programma complessivo punta a 132 I-MBT e 140 mezzi speciali. Sono previsioni sulle consegne del programma, non il tempo necessario a costruire un singolo esemplare: non è stato pubblicato un calendario ufficiale definitivo.</p>
+            <a class="text-link" href="https://www.edrmagazine.eu/italy-signs-contracts-for-new-mbt-and-ifv" target="_blank" rel="noopener noreferrer">Leggi l’aggiornamento EDR <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <div class="tank-videos">
+          <article class="tank-video-card">
+            <div class="tank-video-frame">
+              <video controls preload="none" playsinline poster="assets/videos/strong-europe-tank-challenge-2016.jpg?v=2" aria-label="Strong Europe Tank Challenge 2016, con carri Ariete italiani">
+                <source src="assets/videos/strong-europe-tank-challenge-2016.mp4?v=3" type="video/mp4">
+                Il browser non supporta la riproduzione MP4.
+              </video>
+            </div>
+            <div class="tank-video-copy">
+              <h3>Ariete al Tank Challenge</h3>
+              <p>Filmato dell’esercitazione NATO Strong Europe Tank Challenge del 2016: l’Esercito italiano partecipò con i carri Ariete.</p>
+            </div>
+          </article>
+          <article class="tank-video-card">
+            <div class="tank-video-frame">
+              <video controls preload="none" playsinline poster="assets/videos/italian-troops-training-2021.jpg?v=2" aria-label="Addestramento dei Bersaglieri italiani in Romania nel 2021">
+                <source src="assets/videos/italian-troops-training-2021.mp4?v=3" type="video/mp4">
+                Il browser non supporta la riproduzione MP4.
+              </video>
+            </div>
+            <div class="tank-video-copy">
+              <h3>Bersaglieri in addestramento</h3>
+              <p>Riprese del 1º Reggimento Bersaglieri durante l’esercitazione Steadfast Defender in Romania nel 2021, con plotoni carri e mortai.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="wrap quiz-grid">
+        <div class="quiz-aside">
+          <p class="kicker">La sfida del giorno</p>
+          <h2>Quanto ne sai di storia e tradizioni?</h2>
+          <p>Rispondi alle domande, scopri qualcosa di nuovo e sfida la tua curiosità. Il quiz è aperto a tutti.</p>
+          <p id="daily-quiz-date" class="quiz-disclaimer">Caricamento del quiz di oggi...</p>
+          <p class="quiz-disclaimer">Quiz culturale e divulgativo. Non tratta procedure operative né contenuti riservati.</p>
+        </div>
+        <div class="quiz-box" aria-live="polite">
+          <div class="quiz-progress"><span id="question-count">Domanda 1 di 20</span><span id="progress-percent">5%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width: 5%"></div></div>
+          <h3 id="question-text"></h3>
+          <div class="answers" id="answers"></div>
+          <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+          <div class="quiz-controls"><span class="score" id="score">Punteggio: 0</span><button class="button light" type="button" id="next-question" hidden>Prossima domanda →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-strip">
+      <div class="wrap about-inner">
+        <div><h2>Una storia condivisa vale di più.</h2><p>Scopri le storie e le iniziative pubblicate dalla redazione.</p></div>
+        <a class="button" href="#notizie">Leggi le notizie <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">Linea Verde</div><p>Notizie · Storie · Cultura</p><p><a href="segnala.html?from=/index.html">Segnala un problema</a> · <a href="staff.html">Area staff</a></p></div>
+    </div>
+  </footer>
+
+  <script>
+    let questions = [];
+    let questionIndex = 0;
+    let points = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const question = questions[questionIndex];
+      document.getElementById("question-count").textContent = `Domanda ${questionIndex + 1} di ${questions.length}`;
+      const percent = Math.round(((questionIndex + 1) / questions.length) * 100);
+      document.getElementById("progress-percent").textContent = `${percent}%`;
+      document.getElementById("progress-fill").style.width = `${percent}%`;
+      document.getElementById("question-text").textContent = question.text;
+      document.getElementById("quiz-feedback").textContent = "";
+      document.getElementById("next-question").hidden = true;
+      document.getElementById("answers").innerHTML = "";
+      answered = false;
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.textContent = option;
+        button.addEventListener("click", () => selectAnswer(index));
+        document.getElementById("answers").appendChild(button);
+      });
+    }
+
+    async function loadDailyQuiz() {
+      if (location.protocol === "file:") {
+        document.getElementById("daily-quiz-date").textContent = "Il sito deve essere avviato dal server.";
+        document.getElementById("question-text").textContent = "Apri il sito da http://localhost:8000";
+        document.getElementById("answers").replaceChildren();
+        document.getElementById("quiz-feedback").textContent =
+          "Avvia il backend con «python server.py», poi apri l’indirizzo indicato nel browser.";
+        document.getElementById("next-question").hidden = true;
+        return;
+      }
+      try {
+        const response = await fetch("/api/quiz", { cache: "no-store" });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "Quiz non disponibile.");
+        if (!Array.isArray(payload.questions) || payload.questions.length !== 20) {
+          throw new Error("Il quiz giornaliero non contiene 20 domande valide.");
+        }
+        questions = payload.questions;
+        const quizDate = new Date(`${payload.date}T12:00:00`);
+        document.getElementById("daily-quiz-date").textContent =
+          `Quiz del ${new Intl.DateTimeFormat("it-IT", { dateStyle: "long" }).format(quizDate)}`;
+        renderQuestion();
+      } catch (error) {
+        console.error("Impossibile caricare il quiz giornaliero.", error);
+        document.getElementById("daily-quiz-date").textContent = "Il quiz di oggi non è disponibile.";
+        document.getElementById("question-text").textContent = "Impossibile caricare il quiz.";
+        document.getElementById("answers").replaceChildren();
+        document.getElementById("quiz-feedback").textContent =
+          error instanceof Error ? error.message : "Riprova più tardi.";
+      }
+    }
+
+    function selectAnswer(selected) {
+      if (answered) return;
+      answered = true;
+      const question = questions[questionIndex];
+      const buttons = [...document.querySelectorAll(".answer")];
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.answer) button.classList.add("correct");
+        else if (index === selected) button.classList.add("wrong");
+      });
+      if (selected === question.answer) {
+        points += 1;
+        document.getElementById("quiz-feedback").textContent = `Esatto! ${question.note}`;
+      } else {
+        document.getElementById("quiz-feedback").textContent = `Non proprio. ${question.note}`;
+      }
+      document.getElementById("score").textContent = `Punteggio: ${points}`;
+      const next = document.getElementById("next-question");
+      next.textContent = questionIndex === questions.length - 1 ? "Ricomincia ↻" : "Prossima domanda →";
+      next.hidden = false;
+    }
+
+    document.getElementById("next-question").addEventListener("click", () => {
+      if (questionIndex === questions.length - 1) {
+        questionIndex = 0;
+        points = 0;
+        document.getElementById("score").textContent = "Punteggio: 0";
+      } else {
+        questionIndex += 1;
+      }
+      renderQuestion();
+    });
+
+    async function loadPublishedPosts() {
+      const status = document.getElementById("posts-status");
+      if (location.protocol === "file:") {
+        status.textContent = "Le pubblicazioni dello staff si vedono quando il sito è servito dal backend.";
+        return;
+      }
+      try {
+        const response = await fetch("/api/posts", { cache: "no-store" });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "Pubblicazioni non disponibili.");
+        const stories = document.getElementById("user-stories");
+        const grid = document.getElementById("photo-grid");
+        payload.posts.forEach((post) => {
+          const date = formatFeedDate(post.createdAt);
+          if (post.hasImage) {
+            const card = document.createElement("article");
+            card.className = "photo-card";
+            const image = document.createElement("div");
+            image.className = "photo-image";
+            image.style.backgroundImage = `linear-gradient(0deg,rgba(19,31,21,.45),transparent 55%),url("/api/posts/${post.id}/image")`;
+            const label = document.createElement("span");
+            label.className = "photo-label";
+            label.textContent = post.category;
+            image.appendChild(label);
+            const caption = document.createElement("div");
+            caption.className = "photo-caption";
+            const title = document.createElement("h3");
+            title.textContent = post.title;
+            const description = document.createElement("p");
+            description.textContent = `${date} · ${post.body}`;
+            caption.append(title, description);
+            card.append(image, caption);
+            grid.appendChild(card);
+            return;
+          }
+          const story = document.createElement("article");
+          story.className = "user-story";
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          const category = document.createElement("span");
+          category.textContent = post.category;
+          const dot = document.createElement("span");
+          dot.className = "dot";
+          const published = document.createElement("span");
+          published.textContent = date;
+          meta.append(category, dot, published);
+          const title = document.createElement("h4");
+          title.textContent = post.title;
+          const body = document.createElement("p");
+          body.textContent = post.body;
+          story.append(meta, title, body);
+          stories.appendChild(story);
+        });
+        status.textContent = "";
+      } catch (error) {
+        console.error("Impossibile caricare le pubblicazioni dello staff.", error);
+        status.textContent = "Le pubblicazioni dello staff non sono al momento disponibili.";
+      }
+    }
+
+    function renderAutoNews(items, emptyMessage = "Il feed non contiene notizie al momento.") {
+      const list = document.getElementById("auto-news-list");
+      list.replaceChildren();
+      if (!items.length) {
+        list.textContent = emptyMessage;
+        return;
+      }
+      items.forEach((item) => {
+        const article = document.createElement("article");
+        article.className = "auto-news-item";
+        const date = document.createElement("time");
+        date.className = "auto-news-date";
+        date.textContent = item.publishedAt
+          ? new Intl.DateTimeFormat("it-IT", { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.publishedAt))
+          : "Data non disponibile";
+        const link = document.createElement("a");
+        link.href = `notizia.html?id=${encodeURIComponent(item.id)}`;
+        link.textContent = item.title;
+        const content = document.createElement("div");
+        const source = document.createElement("small");
+        source.className = "auto-news-source-name";
+        source.textContent = item.source;
+        content.append(link, source);
+        article.append(date, content);
+        list.appendChild(article);
+      });
+    }
+
+    async function loadAutoNews() {
+      const status = document.getElementById("auto-news-status");
+      if (location.protocol === "file:") {
+        status.textContent = "Feed automatico non attivo: avvia il backend con «python server.py» oppure pubblica il servizio online.";
+        renderAutoNews([], "Avvia il backend per caricare le notizie automatiche.");
+        return;
+      }
+      try {
+        const response = await fetch("/api/news", { cache: "no-store" });
+        const payload = await response.json();
+        if (!response.ok && (!payload.items || payload.items.length === 0)) {
+          throw new Error(payload.error || "Feed temporaneamente non disponibile.");
+        }
+        renderAutoNews(payload.items || []);
+        if (payload.error) {
+          const lastUpdate = payload.updatedAt
+            ? `Ultimo aggiornamento riuscito: ${formatFeedDate(payload.updatedAt)}.`
+            : "Mostriamo le ultime notizie disponibili.";
+          status.textContent = `${lastUpdate} Verifica cloud ogni ora; ultimo controllo del sito non riuscito: ${payload.error}`;
+        } else {
+          status.textContent = `Ultimo controllo: ${formatFeedDate(payload.checkedAt)}. Verifica cloud ogni ora; il sito riprova ogni 15 minuti quando è attivo.`;
+        }
+      } catch (error) {
+        console.error("Impossibile caricare le notizie automatiche.", error);
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        status.textContent = `Backend o feed non raggiungibile. Avvia il servizio oppure riprova più tardi.${detail}`;
+        renderAutoNews([], "Notizie non disponibili finché il backend non è raggiungibile.");
+      }
+    }
+
+    function formatFeedDate(value) {
+      if (!value) return "non disponibile";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "non disponibile";
+      return new Intl.DateTimeFormat("it-IT", { dateStyle: "medium", timeStyle: "short" }).format(date);
+    }
+
+    document.getElementById("today").textContent = new Intl.DateTimeFormat("it-IT", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    }).format(new Date());
+    loadDailyQuiz();
+    loadPublishedPosts();
+    loadAutoNews();
+    window.setInterval(loadAutoNews, 60_000);
+  </script>
+</body>
+</html>

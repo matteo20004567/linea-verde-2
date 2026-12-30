@@ -1,0 +1,247 @@
+{
+  "format": "linea-verde-conflict-news-cache",
+  "version": 1,
+  "updatedAt": "2026-12-30T17:50:27.269605+00:00",
+  "items": [
+    {
+      "id": "38b3bde889806717",
+      "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169088",
+      "publishedAt": "2026-12-30T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "7706597ccd0d7c79",
+      "title": "Security Council LIVE: US attack on Cuba",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169085",
+      "publishedAt": "2026-12-29T12:00:00+00:00",
+      "source": "ONU / UN News · Americhe",
+      "area": "Americhe"
+    },
+    {
+      "id": "fcaf9561ccac355f",
+      "title": "US military attack on Cuba violates international law says UN chief",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169081",
+      "publishedAt": "2026-12-28T12:00:00+00:00",
+      "source": "ONU / UN News · Americhe",
+      "area": "Americhe"
+    },
+    {
+      "id": "39f30394846bd6be",
+      "title": "Escalating violence forces thousands to flee in Sudan",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169076",
+      "publishedAt": "2026-12-27T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "c4454eaa5fbcad90",
+      "title": "‘My baby cries day and night’: Mothers go hungry as famine threatens South Sudan",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169072",
+      "publishedAt": "2026-12-27T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "77304bc37ae8e4b0",
+      "title": "Yemen: Women forced into roadside births amid funding cuts",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169056",
+      "publishedAt": "2026-12-25T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "dc77bebb82328c29",
+      "title": "Making Christmas miracles possible in Ukraine’s frontline communities",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169063",
+      "publishedAt": "2026-12-24T12:00:00+00:00",
+      "source": "ONU / UN News · Europa",
+      "area": "Europa"
+    },
+    {
+      "id": "719c41803acbe3e3",
+      "title": "WHO supports national emergency medical teams in conflict-ravaged Yemen",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169071",
+      "publishedAt": "2026-12-24T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "67a0507a516490af",
+      "title": "War-torn Sudan launches polio vaccine drive in 12 states",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169070",
+      "publishedAt": "2026-12-24T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "b1166369baa0a219",
+      "title": "Sudan: 380,000 people now displaced by the escalation amid ‘colossal’ needs",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169061",
+      "publishedAt": "2026-12-23T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "faf236ef1307f39f",
+      "title": "Worsening conditions in Gaza, West Bank require $4.6 billion in aid: UN",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169046",
+      "publishedAt": "2026-12-22T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "73906b938b0db2ef",
+      "title": "Security Council LIVE: Drones, displacement and a widening war in Sudan",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169038",
+      "publishedAt": "2026-12-21T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "9199ce4f1228fdf5",
+      "title": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
+      "publishedAt": "2026-12-20T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "d55e40db1f4287c4",
+      "title": "Security Council LIVE: From Golan to Gaza, Middle East remains on edge",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169019",
+      "publishedAt": "2026-12-17T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "2f71deafdbee7b14",
+      "title": "UN rights chief warns of humanitarian catastrophe in besieged Taiz",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169020",
+      "publishedAt": "2026-12-17T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "305b014a51f165e5",
+      "title": "South Sudan: UN peacekeeping chief presses for aid access as $1.9 billion appeal launches",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169023",
+      "publishedAt": "2026-12-17T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "9db4b87f50d017a2",
+      "title": "Ukraine: War and cold forced nearly 4 million to flee",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169012",
+      "publishedAt": "2026-12-16T12:00:00+00:00",
+      "source": "ONU / UN News · Europa",
+      "area": "Europa"
+    },
+    {
+      "id": "41b93b574cd2e2a2",
+      "title": "Child homicide rates in Latin America and Caribbean triple global average",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169003",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "source": "ONU / UN News · Americhe",
+      "area": "Americhe"
+    },
+    {
+      "id": "8f21469eee8a250e",
+      "title": "Syria finds two more suspected chemical bombs, watchdog tells Security Council",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169002",
+      "publishedAt": "2026-12-14T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "fb38fcd8510a602e",
+      "title": "Bringing war-torn Gaza’s historic Firas Market back to life",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168987",
+      "publishedAt": "2026-12-12T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "a0c75272eb797c7a",
+      "title": "Security Council LIVE: Syria’s fragile progress",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168990",
+      "publishedAt": "2026-12-11T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "cb65f4108a61a1db",
+      "title": "DR Congo: Ebola cases top 13,000 as fighting hampers response",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168991",
+      "publishedAt": "2026-12-11T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "064ab63be2b67b5e",
+      "title": "Security Council LIVE: Armed violence wreaking havoc in Central Africa",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168985",
+      "publishedAt": "2026-12-11T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "b50ff7230f2ad1f7",
+      "title": "South Sudan: Record 8.7 million face severe hunger as famine risk looms in five counties",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168980",
+      "publishedAt": "2026-12-10T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "6c6b3b848cff4834",
+      "title": "Security Council LIVE: Continued fighting in DR Congo impacts Ebola response",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168966",
+      "publishedAt": "2026-12-09T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "76297b7ba8b52337",
+      "title": "Lebanon: Two years after conflict, return is not recovery for displaced families",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168946",
+      "publishedAt": "2026-12-07T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "17a47b5d971815f2",
+      "title": "DR Congo: UN Commission calls for urgent action to protect civilians amid renewed violence",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168945",
+      "publishedAt": "2026-12-07T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "b55a68814c7f21a9",
+      "title": "Deadly fighting derails Ebola response in DR Congo",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168941",
+      "publishedAt": "2026-12-06T12:00:00+00:00",
+      "source": "ONU / UN News · Africa",
+      "area": "Africa"
+    },
+    {
+      "id": "d5b46fb6c7b531a7",
+      "title": "Gaza: Suspected meningitis cases quadruple",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168934",
+      "publishedAt": "2026-12-04T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    },
+    {
+      "id": "ca515f39fa0205db",
+      "title": "Born amid the floods of Gaza: UN calls for removal of aid barriers",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168930",
+      "publishedAt": "2026-12-04T12:00:00+00:00",
+      "source": "ONU / UN News · Medio Oriente",
+      "area": "Medio Oriente"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <title>Notizia — Linea Verde</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c261e;
+      --muted: #778075;
+      --paper: #f3f1e9;
+      --white: #fffefa;
+      --olive: #344a37;
+      --olive-dark: #17251d;
+      --lime: #d3e16f;
+      --line: #dedfd4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    .wrap { width: min(840px, calc(100% - 40px)); margin: 0 auto; }
+    header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { color: var(--olive-dark); font: 700 21px var(--serif); text-decoration: none; }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font: 600 9px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+    .back { color: var(--olive); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .back:hover { text-decoration: underline; text-underline-offset: 3px; }
+    main { padding: 68px 0 90px; }
+    .kicker { margin: 0 0 14px; color: #778343; font-size: 10px; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { margin: 0; font: 400 clamp(34px, 6vw, 56px)/1.08 var(--serif); letter-spacing: -.025em; }
+    .meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 23px; color: var(--muted); font-size: 10px; letter-spacing: .07em; text-transform: uppercase; }
+    .dot { width: 3px; height: 3px; background: #a4aa9c; border-radius: 100%; }
+    .article-content { margin-top: 42px; padding: 25px 27px; border-left: 3px solid #aebd56; background: var(--white); }
+    .article-content h2 { margin: 0 0 10px; font: 400 24px/1.2 var(--serif); }
+    .article-content p { margin: 0; color: #626b60; font-size: 14px; line-height: 1.8; }
+    .attribution { display: block; margin-top: 16px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .status { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    footer { padding: 24px 0; background: #111b15; color: #c5cbbf; font-size: 10px; }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .nav { min-height: 68px; }
+      main { padding: 48px 0 64px; }
+      .article-content { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Linea Verde<small>Notizie · Storie · Cultura</small></a>
+      <a class="back" href="index.html#notizie">← Torna alle notizie</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="kicker">Notizie ufficiali</p>
+    <h1 id="article-title">Caricamento della notizia...</h1>
+    <div class="meta" id="article-meta"></div>
+    <p class="status" id="article-status" role="status" aria-live="polite"></p>
+    <section class="article-content" id="article-summary-section" hidden>
+      <h2>Approfondimento redazionale</h2>
+      <div id="article-summary"></div>
+      <small class="attribution" id="article-attribution"></small>
+    </section>
+    <section class="article-content" id="article-pending" hidden>
+      <h2>Sintesi in preparazione</h2>
+      <p>Questa notizia è arrivata dal feed, ma non è ancora disponibile una sintesi redazionale. La pagina resta sul sito e verrà aggiornata quando la sintesi sarà pronta.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Linea Verde · Notizie · Storie · Cultura · <a href="segnala.html?from=/notizia.html">Segnala un problema</a></div></footer>
+  <script>
+    const title = document.getElementById("article-title");
+    const meta = document.getElementById("article-meta");
+    const status = document.getElementById("article-status");
+    const summarySection = document.getElementById("article-summary-section");
+    const summary = document.getElementById("article-summary");
+    const attribution = document.getElementById("article-attribution");
+    const pending = document.getElementById("article-pending");
+
+    function showMeta(value) {
+      const source = document.createElement("span");
+      source.textContent = value.source;
+      const separator = document.createElement("span");
+      separator.className = "dot";
+      const date = document.createElement("time");
+      date.textContent = value.publishedAt
+        ? new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeStyle: "short" }).format(new Date(value.publishedAt))
+        : "Data non disponibile";
+      meta.replaceChildren(source, separator, date);
+    }
+
+    async function loadArticle() {
+      const id = new URLSearchParams(location.search).get("id");
+      if (!id) {
+        title.textContent = "Notizia non specificata";
+        status.textContent = "Torna all’elenco per scegliere una notizia.";
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/news/${encodeURIComponent(id)}`, { cache: "no-store" });
+        const article = await response.json();
+        if (!response.ok) throw new Error(article.error || "Notizia non disponibile.");
+        title.textContent = article.title;
+        showMeta(article);
+        status.textContent = "";
+        if (article.summary) {
+          const paragraphs = article.summary.split(/\n{2,}/).filter(Boolean).map((text) => {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = text;
+            return paragraph;
+          });
+          summary.replaceChildren(...paragraphs);
+          attribution.textContent = `Approfondimento originale basato sulle informazioni pubblicate da ${article.source}.`;
+          summarySection.hidden = false;
+        } else {
+          pending.hidden = false;
+        }
+        document.title = `${article.title} — Linea Verde`;
+      } catch (error) {
+        console.error("Impossibile caricare la notizia.", error);
+        title.textContent = "Notizia non disponibile";
+        status.textContent = error instanceof Error
+          ? error.message
+          : "Il servizio delle notizie non è raggiungibile. Riprova più tardi.";
+      }
+    }
+
+    loadArticle();
+  </script>
+</body>
+</html>

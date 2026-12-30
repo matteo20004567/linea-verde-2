@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: linea-verde-demo
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: Nuova cartella (3)
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    healthCheckPath: /api/quiz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: STAFF_COOKIE_SECURE
+        value: "1"

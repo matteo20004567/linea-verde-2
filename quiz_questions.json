@@ -1,0 +1,182 @@
+[
+  {
+    "text": "In quale anno nacque l'Esercito Italiano?",
+    "options": ["1861", "1918", "1946"],
+    "answer": 0,
+    "note": "L'Esercito Italiano nasce nel 1861, con l'Unità d'Italia."
+  },
+  {
+    "text": "In quale giorno si celebra la Giornata dell'Unità Nazionale e delle Forze Armate?",
+    "options": ["25 aprile", "2 giugno", "4 novembre"],
+    "answer": 2,
+    "note": "La ricorrenza si celebra il 4 novembre."
+  },
+  {
+    "text": "In quale anno l'Aeronautica Militare divenne una Forza Armata autonoma?",
+    "options": ["1911", "1923", "1946"],
+    "answer": 1,
+    "note": "L'Aeronautica Militare fu istituita come Forza Armata autonoma il 28 marzo 1923."
+  },
+  {
+    "text": "Quale Forza Armata si occupa principalmente delle operazioni in mare?",
+    "options": ["Marina Militare", "Esercito Italiano", "Aeronautica Militare"],
+    "answer": 0,
+    "note": "La Marina Militare opera principalmente in ambito marittimo."
+  },
+  {
+    "text": "In quale anno furono costituiti gli Alpini?",
+    "options": ["1861", "1872", "1915"],
+    "answer": 1,
+    "note": "Il Corpo degli Alpini fu costituito nel 1872."
+  },
+  {
+    "text": "In quale data si celebra la Festa della Marina?",
+    "options": ["10 giugno", "4 novembre", "28 marzo"],
+    "answer": 0,
+    "note": "La Festa della Marina si celebra il 10 giugno."
+  },
+  {
+    "text": "Quale elemento tradizionale distingue il copricapo dei Bersaglieri?",
+    "options": ["Una penna nera", "Un pennacchio di piume", "Una coccarda blu"],
+    "answer": 1,
+    "note": "Il cappello piumato è uno dei segni distintivi tradizionali dei Bersaglieri."
+  },
+  {
+    "text": "Che cosa sono le Frecce Tricolori?",
+    "options": ["Una pattuglia acrobatica", "Una nave della Marina", "Un reparto di Alpini"],
+    "answer": 0,
+    "note": "Le Frecce Tricolori sono la pattuglia acrobatica nazionale dell'Aeronautica Militare."
+  },
+  {
+    "text": "A quale Forza Armata appartiene la Brigata paracadutisti Folgore?",
+    "options": ["Aeronautica Militare", "Esercito Italiano", "Marina Militare"],
+    "answer": 1,
+    "note": "La Brigata paracadutisti Folgore appartiene all'Esercito Italiano."
+  },
+  {
+    "text": "In quale anno furono istituiti i Carabinieri?",
+    "options": ["1814", "1861", "1923"],
+    "answer": 0,
+    "note": "Il Corpo dei Carabinieri fu istituito nel 1814."
+  },
+  {
+    "text": "In quale anno l'Italia divenne una Repubblica?",
+    "options": ["1918", "1946", "1948"],
+    "answer": 1,
+    "note": "La Repubblica fu scelta con il referendum del 2 giugno 1946."
+  },
+  {
+    "text": "In quale anno entrò in vigore la Costituzione italiana?",
+    "options": ["1946", "1947", "1948"],
+    "answer": 2,
+    "note": "La Costituzione italiana entrò in vigore il 1° gennaio 1948."
+  },
+  {
+    "text": "Quali sono i colori della bandiera italiana?",
+    "options": ["Verde, bianco e rosso", "Rosso, bianco e blu", "Verde, giallo e rosso"],
+    "answer": 0,
+    "note": "La bandiera italiana è verde, bianca e rossa."
+  },
+  {
+    "text": "Quale specialità dell'Esercito è tradizionalmente legata alla montagna?",
+    "options": ["Bersaglieri", "Alpini", "Marina"],
+    "answer": 1,
+    "note": "Gli Alpini sono la specialità dell'Esercito tradizionalmente legata all'ambiente montano."
+  },
+  {
+    "text": "In quale città ha sede l'Accademia Navale?",
+    "options": ["Livorno", "Venezia", "Taranto"],
+    "answer": 0,
+    "note": "L'Accademia Navale ha sede a Livorno."
+  },
+  {
+    "text": "Dove si trova il Sacrario Militare di Redipuglia?",
+    "options": ["In Friuli-Venezia Giulia", "In Sardegna", "In Umbria"],
+    "answer": 0,
+    "note": "Il Sacrario Militare di Redipuglia si trova in Friuli-Venezia Giulia."
+  },
+  {
+    "text": "Quale monumento di Roma custodisce la tomba del Milite Ignoto?",
+    "options": ["Il Colosseo", "L'Altare della Patria", "Castel Sant'Angelo"],
+    "answer": 1,
+    "note": "La tomba del Milite Ignoto si trova all'Altare della Patria, nel complesso del Vittoriano."
+  },
+  {
+    "text": "Quale accordo entrò in vigore il 4 novembre 1918 sul fronte italiano?",
+    "options": ["L'armistizio di Villa Giusti", "Il trattato di Roma", "Il trattato di Versailles"],
+    "answer": 0,
+    "note": "L'armistizio di Villa Giusti entrò in vigore il 4 novembre 1918."
+  },
+  {
+    "text": "In quale anno terminò la Seconda guerra mondiale in Europa?",
+    "options": ["1918", "1945", "1948"],
+    "answer": 1,
+    "note": "La Seconda guerra mondiale in Europa terminò nel 1945."
+  },
+  {
+    "text": "Quale Forza Armata italiana opera gli aerei da combattimento?",
+    "options": ["Marina Militare", "Carabinieri", "Aeronautica Militare"],
+    "answer": 2,
+    "note": "Gli aerei da combattimento italiani sono operati dall'Aeronautica Militare."
+  },
+  {
+    "text": "In quale anno l'Italia aderì alla NATO?",
+    "options": ["1945", "1949", "1955"],
+    "answer": 1,
+    "note": "L'Italia aderì alla NATO nel 1949, anno della fondazione dell'Alleanza."
+  },
+  {
+    "text": "Dove si trova l'Accademia Aeronautica?",
+    "options": ["Pozzuoli", "Livorno", "Modena"],
+    "answer": 0,
+    "note": "L'Accademia Aeronautica ha sede a Pozzuoli, in provincia di Napoli."
+  },
+  {
+    "text": "In quale data si celebra la Festa dell'Esercito?",
+    "options": ["4 maggio", "10 giugno", "28 marzo"],
+    "answer": 0,
+    "note": "La Festa dell'Esercito si celebra il 4 maggio."
+  },
+  {
+    "text": "In quale anno entrò in vigore il Trattato di Roma che istituì la Comunità Economica Europea?",
+    "options": ["1957", "1958", "1961"],
+    "answer": 1,
+    "note": "Il Trattato di Roma fu firmato nel 1957 ed entrò in vigore nel 1958."
+  },
+  {
+    "text": "Quale città fu la prima capitale del Regno d'Italia?",
+    "options": ["Roma", "Torino", "Firenze"],
+    "answer": 1,
+    "note": "Torino fu la prima capitale del Regno d'Italia, dal 1861."
+  },
+  {
+    "text": "Chi compose la musica dell'inno nazionale italiano?",
+    "options": ["Giuseppe Verdi", "Michele Novaro", "Gioachino Rossini"],
+    "answer": 1,
+    "note": "La musica del Canto degli Italiani fu composta da Michele Novaro."
+  },
+  {
+    "text": "In quale anno fu adottato il tricolore dalla Repubblica Cispadana?",
+    "options": ["1797", "1848", "1861"],
+    "answer": 0,
+    "note": "Il tricolore fu adottato dalla Repubblica Cispadana il 7 gennaio 1797."
+  },
+  {
+    "text": "In quale anno si svolse la battaglia di Vittorio Veneto?",
+    "options": ["1915", "1917", "1918"],
+    "answer": 2,
+    "note": "La battaglia di Vittorio Veneto si svolse nell'ottobre e novembre del 1918."
+  },
+  {
+    "text": "In quale anno furono fondati i Bersaglieri?",
+    "options": ["1836", "1861", "1872"],
+    "answer": 0,
+    "note": "Il corpo dei Bersaglieri fu istituito nel 1836."
+  },
+  {
+    "text": "In quale città fu proclamato il Regno d'Italia nel 1861?",
+    "options": ["Torino", "Milano", "Napoli"],
+    "answer": 0,
+    "note": "La proclamazione del Regno d'Italia avvenne a Torino il 17 marzo 1861."
+  }
+]
